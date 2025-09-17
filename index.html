@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Horde Breaker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game" width="960" height="540"></canvas>
+  <button id="btn-fullscreen" class="fs-btn" title="Toggle Fullscreen">Fullscreen</button>
+
+      <div id="hud" class="overlay hidden">
+        <div class="hud-left">
+          <div id="hp-bar" class="bar"><span></span></div>
+          <div class="row">
+            <span>Wave: <b id="wave">1</b></span>
+            <span>Time: <b id="time">0</b>s</span>
+          </div>
+          <div class="row">
+            <span>Coins: <b id="coins">0</b></span>
+            <span>Kills: <b id="kills">0</b></span>
+          </div>
+          <div id="debug" class="hud-debug"></div>
+        </div>
+        <div class="hud-right">
+          <div class="row">DMG: <b id="stat-dmg">1</b></div>
+          <div class="row">ROF: <b id="stat-rof">2/s</b></div>
+          <div class="row">MSPD: <b id="stat-spd">150</b></div>
+        </div>
+      </div>
+
+      <div id="menu" class="overlay">
+        <div class="panel">
+          <h1>Horde Breaker</h1>
+          <p>Survive waves, collect upgrades, and unleash thematic abilities.</p>
+          <button id="btn-start">Start</button>
+          <details>
+            <summary>How to play</summary>
+            <ul>
+              <li>Move: WASD</li>
+              <li>Aim: Mouse; Shoot: Left click</li>
+              <li>Dash: Shift; Ability: Right click</li>
+              <li>Between waves: pick one of three upgrades</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div id="dialog" class="overlay hidden">
+        <div class="dialog-box">
+          <div id="dialog-text"></div>
+          <div class="dialog-meta">
+            <span id="dialog-hint">[Space] continue</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="upgrade" class="overlay hidden">
+        <div class="panel">
+          <h2>Choose an Upgrade</h2>
+          <div id="upgrade-cards" class="cards"></div>
+          <div class="row center"><button id="upgrade-skip" class="secondary">Skip</button></div>
+        </div>
+      </div>
+
+      <div id="ending" class="overlay hidden">
+        <div class="panel">
+          <h2 id="ending-title">You Win!</h2>
+          <p id="ending-text"></p>
+          <button id="btn-restart">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+  </html>
